@@ -14,3 +14,12 @@ appsettings.*.local.json
 
 # Project-local agent tooling
 .opencode/
+
+# Runtime data, uploads and local environment files
+.env
+GameStore.PL123/Game-Store/App_Data/
+GameStore.PL123/Game-Store/wwwroot/data/
+GameStore.PL123/Game-Store/wwwroot/uploads/
+*.log
+.DS_Store
+Thumbs.db
