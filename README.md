@@ -39,7 +39,7 @@
 
 ## Highlights
 
-**GameStore** is a full-stack digital game store where customers buy and download games, independent developers publish and sell them, and administrators run the whole catalog from one dashboard. It is a four-project .NET solution - three layers plus an xUnit test project - with a custom **Afterglow** storefront theme and **487 xUnit tests** wired into GitHub Actions.
+**GameStore** is a full-stack digital game store where customers buy and download games, independent developers publish and sell them, and administrators run the whole catalog from one dashboard. It is a four-project .NET solution - three layers plus an xUnit test project - with a custom **Afterglow** storefront theme and **487 xUnit tests** wired into GitHub Actions. Project planning, SRS, analysis, testing reports and the final presentation live in [`docs/deliverables/`](docs/deliverables).
 
 | | |
 |:--|:--|
@@ -204,6 +204,7 @@ Game-Store-System/
 ├── docker-compose.yml              # SQL Server 2022 + Redis 7 + app on http://localhost:5000
 ├── docs/
 │   ├── assets/banner.svg
+│   ├── deliverables/               # project planning, SRS, analysis, testing, presentation
 │   └── screenshots/*.webp          # Afterglow theme screenshots used in this README
 └── GameStore.PL123/
     ├── GameStore.PL.sln
