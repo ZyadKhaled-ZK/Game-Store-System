@@ -54,7 +54,7 @@
 
 ## Screenshots
 
-> Real pages from the **Afterglow** theme, captured from the app's Razor markup and `wwwroot/css/storefront.css` with the seeded sample catalog. Click any image to open it full size.
+> Real pages from the **Afterglow** theme, captured from the app's Razor markup and `wwwroot/css/storefront.css` with the live demo catalog. Click any image to open it full size.
 
 | Storefront hero | Library grid |
 |:---:|:---:|
@@ -308,10 +308,10 @@ A few documents live outside SQL Server as JSON files under `wwwroot/data`, read
 
 ## Roles & security
 
-Three roles are defined in `GameStore.DAL/Enum/Role.cs`: **CUSTOMER**, **DEVELOPER** and **ADMIN**. Authorization is enforced at three levels: `[Authorize(Roles = ...)]` on controllers/actions, `AdminOnly` / `DeveloperOnly` / `CustomerOnly` policies, and area filters (`AdminOnlyFilter`, `DeveloperOnlyFilter`).
+Three roles are defined in `GameStore.DAL/Enum/Role.cs`: **CUSTOMER**, **DEVELOPER** and **ADMIN**. Admin and Developer area controllers use `[ServiceFilter(typeof(AdminOnlyFilter))]` and `[ServiceFilter(typeof(DeveloperOnlyFilter))]`, which check the `Role` claim on the auth cookie and fall back to session role data. Named policies (`AdminOnly`, `DeveloperOnly`, `CustomerOnly`) are also registered in `Program.cs` for claim-based authorization.
 
 - **Passwords** - hashed with BCrypt; legacy SHA-256 hashes are upgraded on successful login.
-- **Two auth schemes** - session (`.GameStore.Session`, 8-hour idle) for UI state and cookie auth (`.GameStore.Auth`, claims + role claims, 8-hour sliding) for identity.
+- **Two auth schemes** - cookie auth (`.GameStore.Auth`: name identifier, name and `Role` claims; 8-hour sliding expiry) and session (`.GameStore.Session`, 8-hour idle) holding the user id, role and email-confirmation flag read by customer controllers and area filters.
 - **Email verification** - tokens stored in the database, cleaned up by a hosted `TokenCleanupService`; unverified accounts are held at `/Auth/VerifyEmailNotice`.
 - **Rate limiting** - fixed-window limits on login, registration, verification and resend endpoints; violations receive `429`.
 - **CSRF** - global antiforgery filter; all state-changing forms post antiforgery tokens.
