@@ -242,7 +242,7 @@ Game-Store-System/
 10. **Email verification gate** - signed-in users whose session has `EmailConfirmed=False` are redirected to `/Auth/VerifyEmailNotice` until they verify (auth routes and static assets are allow-listed).
 11. **Endpoints** - `/health`, SignalR `/hub/notifications`, area route `{area:exists}/{controller=Dashboard}/{action=Index}/{id?}`, default route `{controller=Home}/{action=Index}/{id?}`.
 
-Also configured at startup: global antiforgery validation, 100 MB upload limit (Kestrel + form options), Stripe and Mailjet clients, `TokenCleanupService` hosted service for expired email/reset tokens, DataProtection keys persisted in `App_Data/DataProtectionKeys`, migrations applied in Development or when `ApplyMigrations=true`, and `SeedService` always running.
+Also configured at startup: global antiforgery validation, 100 MB upload limit (Kestrel + form options), Stripe and Mailjet clients, `TokenCleanupService` hosted service that removes used or expired email-verification tokens hourly, DataProtection keys persisted in `App_Data/DataProtectionKeys`, migrations applied in Development or when `ApplyMigrations=true`, and `SeedService` always running.
 
 </details>
 
