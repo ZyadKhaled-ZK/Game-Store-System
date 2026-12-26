@@ -1,6 +1,6 @@
 <p align="center">
   <a href="https://game-store.runasp.net/">
-    <img src="docs/assets/banner.svg" alt="GameStore - ASP.NET Core 8 MVC digital game store" width="100%">
+    <img src="docs/assets/banner.webp" alt="GameStore storefront: home hero, game library and game details pages" width="100%">
   </a>
 </p>
 
@@ -203,7 +203,7 @@ Game-Store-System/
 ├── .github/workflows/ci.yml        # restore → build → test → publish on push / PR
 ├── docker-compose.yml              # SQL Server 2022 + Redis 7 + app on http://localhost:5000
 ├── docs/
-│   ├── assets/banner.svg
+│   ├── assets/banner.webp
 │   ├── deliverables/               # project planning, SRS, analysis, testing, presentation
 │   └── screenshots/*.webp          # Afterglow theme screenshots used in this README
 └── GameStore.PL123/
