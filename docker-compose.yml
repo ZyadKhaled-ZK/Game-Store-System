@@ -1,5 +1,3 @@
-version: "3.9"
-
 services:
   sqlserver:
     image: mcr.microsoft.com/mssql/server:2022-latest
@@ -32,12 +30,12 @@ services:
       dockerfile: Game-Store/Dockerfile
     ports:
       - "5000:8080"
-      - "5001:8081"
     environment:
       - ASPNETCORE_ENVIRONMENT=Production
-      - ASPNETCORE_URLS=https://+:8081;http://+:8080
-      - ASPNETCORE_Kestrel__Certificates__Default__Password=password
-      - ASPNETCORE_Kestrel__Certificates__Default__Path=/app/cert.pfx
+      # HTTP only inside the container; terminate TLS at a reverse proxy in production.
+      - ASPNETCORE_URLS=http://+:8080
+      # Apply EF Core migrations on startup (required outside Development).
+      - ApplyMigrations=true
       - ConnectionStrings__GameStoreConnection=Server=sqlserver;Database=GameStoreDB;User Id=sa;Password=GameStore_Prod_P@ss123;TrustServerCertificate=True;
       - ConnectionStrings__Redis=redis:6379
       - STRIPE__SECRETKEY=

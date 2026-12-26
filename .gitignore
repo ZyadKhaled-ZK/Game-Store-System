@@ -11,3 +11,6 @@ _ReSharper.*/
 appsettings.json
 appsettings.Development.json
 appsettings.*.local.json
+
+# Project-local agent tooling
+.opencode/

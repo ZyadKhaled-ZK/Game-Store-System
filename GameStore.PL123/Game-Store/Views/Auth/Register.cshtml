@@ -65,17 +65,17 @@
 
       <form method="post">
         <div class="mb-3">
-          <label asp-for="Username" class="form-label" style="color: var(--text-dim); font-family: var(--font-mono); font-size: 12px; letter-spacing: 1px;">Username //:</label>
+          <label asp-for="Username" class="form-label" style="color: var(--text-dim); font-family: var(--font-mono); font-size: 12px; letter-spacing: 1px;">Username</label>
           <input asp-for="Username" class="form-control reg-input" placeholder="Choose a username (4-20 chars)" required maxlength="20"/>
           <span asp-validation-for="Username" class="text-danger" style="font-family:var(--font-mono);font-size:11px;"></span>
         </div>
         <div class="mb-3">
-          <label asp-for="Email" class="form-label" style="color: var(--text-dim); font-family: var(--font-mono); font-size: 12px; letter-spacing: 1px;">Email //:</label>
+          <label asp-for="Email" class="form-label" style="color: var(--text-dim); font-family: var(--font-mono); font-size: 12px; letter-spacing: 1px;">Email</label>
           <input asp-for="Email" type="email" class="form-control reg-input" placeholder="you@example.com" required maxlength="200"/>
           <span asp-validation-for="Email" class="text-danger" style="font-family:var(--font-mono);font-size:11px;"></span>
         </div>
         <div class="mb-4">
-          <label asp-for="Password" class="form-label" style="color: var(--text-dim); font-family: var(--font-mono); font-size: 12px; letter-spacing: 1px;">Password //:</label>
+          <label asp-for="Password" class="form-label" style="color: var(--text-dim); font-family: var(--font-mono); font-size: 12px; letter-spacing: 1px;">Password</label>
           <div style="position:relative;">
             <input asp-for="Password" type="password" class="form-control reg-input" placeholder="Min 8 chars, 1 number, 1 special char" required maxlength="100" style="padding-right:40px;" data-val="true" data-val-noemail="Password cannot be the same as your email." data-val-pwdrules="Password must contain at least one number and one special character." data-val-length="Password must be at least 8 characters long." data-val-length-min="8" data-val-length-max="100" data-val-required="Password is required."/>
             <button type="button" class="pwd-toggle" onclick="togglePwd(this)"><i class="bi bi-eye-slash"></i></button>
